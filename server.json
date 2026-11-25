@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.certadomain/mcp",
+  "title": "certadomain",
+  "description": "Domain security checks: SPF/DKIM/DMARC, DNS, phishing risk, subdomains, lookalikes, TLS",
+  "websiteUrl": "https://certadomain.com/",
+  "repository": {
+    "url": "https://github.com/certadomain/certadomain-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@certadomain/mcp",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "CERTADOMAIN_API_KEY",
+          "description": "API key for a paid plan (optional; plans are in preparation). Not needed for the free tier.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "CERTADOMAIN_LANG",
+          "description": "Language of share links: en (default) or ja.",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string",
+          "choices": ["en", "ja"]
+        }
+      ]
+    }
+  ]
+}

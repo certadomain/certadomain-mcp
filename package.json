@@ -1,0 +1,55 @@
+{
+  "name": "@certadomain/mcp",
+  "version": "0.1.0",
+  "description": "MCP server for certadomain.com domain security checks: SPF/DKIM/DMARC, DNS health, phishing risk, subdomains, takeover, lookalikes and TLS. Free, no sign-up.",
+  "mcpName": "com.certadomain/mcp",
+  "type": "module",
+  "bin": {
+    "certadomain-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc && chmod +x dist/index.js",
+    "prepublishOnly": "npm run build && npm test",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/index.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "dmarc",
+    "spf",
+    "dkim",
+    "dns",
+    "phishing",
+    "subdomain-takeover",
+    "typosquatting",
+    "tls",
+    "security"
+  ],
+  "homepage": "https://certadomain.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/certadomain/certadomain-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/certadomain/certadomain-mcp/issues"
+  },
+  "author": "certadomain",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
