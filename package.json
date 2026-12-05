@@ -1,6 +1,6 @@
 {
   "name": "@certadomain/mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server for certadomain.com domain security checks: SPF/DKIM/DMARC, DNS health, phishing risk, subdomains, takeover, lookalikes and TLS. Free, no sign-up.",
   "mcpName": "com.certadomain/mcp",
   "type": "module",

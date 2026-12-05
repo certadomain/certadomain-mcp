@@ -90,14 +90,14 @@ describe("check_domain_overview", () => {
 });
 
 describe("rate limit messages", () => {
-  const limited = () => json(429, { error: "rate_limited", see: "https://certadomain.com/pricing.html" }, { "Retry-After": "42" });
+  const limited = () => json(429, { error: "rate_limited", see: "https://certadomain.com/en/api-docs.html#ratelimit" }, { "Retry-After": "42" });
 
-  it("mentions the paid plans without a key", async () => {
+  it("gives the wait without a key", async () => {
     const { call, calls } = await connect(limited);
     const r = await call("check_dns_health", { domain: "example.com" });
     expect(r.isError).toBe(true);
     expect(text(r)).toBe(
-      "The free-tier limit (per 5 minutes) has been reached. You can retry in about 42 seconds. For higher limits, see the paid plans at https://certadomain.com/pricing.html.",
+      "The rate limit (per 5 minutes) has been reached. You can retry in about 42 seconds.",
     );
     expect(calls).toHaveLength(1); // no automatic retry
   });

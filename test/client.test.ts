@@ -40,10 +40,10 @@ describe("errors", () => {
   };
 
   it("429 takes the wait from Retry-After", async () => {
-    const e = await run(() => json(429, { error: "rate_limited", see: "https://certadomain.com/pricing.html" }, { "Retry-After": "42", "RateLimit-Reset": "99" }));
+    const e = await run(() => json(429, { error: "rate_limited", see: "https://certadomain.com/en/api-docs.html#ratelimit" }, { "Retry-After": "42", "RateLimit-Reset": "99" }));
     expect(e.kind).toBe("rate_limited");
     expect(e.retryAfterSeconds).toBe(42);
-    expect(e.see).toBe("https://certadomain.com/pricing.html");
+    expect(e.see).toBe("https://certadomain.com/en/api-docs.html#ratelimit");
   });
 
   it("429 falls back to RateLimit-Reset", async () => {

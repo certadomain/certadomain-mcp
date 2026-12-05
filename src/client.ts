@@ -2,9 +2,8 @@
 // The API's own rate-limit values are never hard-coded here; they are read from response headers.
 
 export const DEFAULT_BASE_URL = "https://certadomain.com/api/v1";
-export const PRICING_URL = "https://certadomain.com/en/pricing.html";
 
-// The paid plans' key header is not final yet. Keep its name and format in this one place.
+// The API key header is not final yet. Keep its name and format in this one place.
 export const API_KEY_HEADER = "Authorization";
 export const apiKeyHeaderValue = (key: string): string => `Bearer ${key}`;
 

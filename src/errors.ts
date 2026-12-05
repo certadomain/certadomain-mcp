@@ -1,4 +1,4 @@
-import { ApiError, PRICING_URL } from "./client.js";
+import { ApiError } from "./client.js";
 
 /** The message a tool returns (with isError) when a call fails. */
 export function errorMessage(e: unknown, hasApiKey: boolean): string {
@@ -11,7 +11,7 @@ export function errorMessage(e: unknown, hasApiKey: boolean): string {
       const wait = e.retryAfterSeconds !== undefined ? `You can retry in about ${e.retryAfterSeconds} seconds.` : "Please retry later.";
       if (e.kind === "report_limit") return `The share-report limit has been reached. ${wait}`;
       if (hasApiKey) return `The rate limit has been reached. ${wait}`;
-      return `The free-tier limit (per 5 minutes) has been reached. ${wait} For higher limits, see the paid plans at ${e.see || PRICING_URL}.`;
+      return `The rate limit (per 5 minutes) has been reached. ${wait}`;
     }
     case "not_found":
       return "Not found.";

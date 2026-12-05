@@ -5,7 +5,7 @@
 An MCP server for the [certadomain.com](https://certadomain.com/) domain security checks. Ask your AI assistant to check a domain's email authentication (SPF / DKIM / DMARC), DNS health, phishing risk, subdomains, subdomain-takeover exposure, lookalike domains and TLS certificates.
 
 - **Free, no sign-up.** It calls the public certadomain.com API, which needs no API key.
-- **Local (stdio) only.** The server runs on your machine, so the free tier's per-IP rate limit is yours alone.
+- **Local (stdio) only.** The server runs on your machine, so the per-IP rate limit is yours alone.
 - **Shareable reports.** With `share: true`, a result is saved as a certadomain.com report page (valid 30 days) and its link is returned.
 
 ## Install
@@ -64,7 +64,7 @@ Add this to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one proje
 
 Every diagnostic tool except `check_tls_certificate` takes `share` (default `false`); creating the report costs 1 more point. List tools take `limit` to change how many entries the text summary shows. The full API response is always returned as `structuredContent`.
 
-### Free tier
+### Rate limits
 
 The public API allows **60 points per 5 minutes per IP address** (fixed window), plus an edge limit of 100 requests per 5 minutes per IP. Report creation is limited to 20 per 5 minutes per IP. Browsing certadomain.com from the same network uses the same allowance. When the limit is reached the tool says how long to wait; the server never retries on its own.
 
@@ -72,15 +72,8 @@ The public API allows **60 points per 5 minutes per IP address** (fixed window),
 
 | Variable | Description |
 | --- | --- |
-| `CERTADOMAIN_API_KEY` | API key for a paid plan. **Paid plans are in preparation** — see [pricing](https://certadomain.com/en/pricing.html). Not needed for the free tier. |
 | `CERTADOMAIN_LANG` | Language of share links: `en` (default) or `ja`. |
 | `CERTADOMAIN_BASE_URL` | API base URL (default `https://certadomain.com/api/v1`), for testing. Must be `https://`. |
-
-Example with a key in Claude Code:
-
-```bash
-claude mcp add certadomain -e CERTADOMAIN_API_KEY=your-key -- npx -y @certadomain/mcp
-```
 
 ## Acceptable use
 

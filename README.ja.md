@@ -5,7 +5,7 @@
 [certadomain.com](https://certadomain.com/) のドメインセキュリティ診断を、AIアシスタントから使えるようにするMCPサーバーです。メール認証（SPF / DKIM / DMARC）、DNSの健全性、フィッシングリスク、サブドメイン、サブドメイン乗っ取りの危険、類似ドメイン、TLS証明書を確認できます。
 
 - **無料・登録不要。** certadomain.com の公開APIを使います。APIキーは要りません。
-- **ローカル（stdio）専用。** 手元のPCで動くので、無料枠（IP単位の制限）を他の人と分け合うことはありません。
+- **ローカル（stdio）専用。** 手元のPCで動くので、IP単位の制限を他の人と分け合うことはありません。
 - **共有レポート。** `share: true` を指定すると、結果を certadomain.com のレポートページ（30日間有効）として保存し、そのリンクを返します。
 
 ## インストール
@@ -64,7 +64,7 @@ claude mcp add certadomain -- npx -y @certadomain/mcp
 
 `check_tls_certificate` 以外の診断ツールには `share` 引数があります（既定は `false`）。レポートの作成には1ポイントを追加で使います。一覧を返すツールは `limit` で表示件数を変えられます。APIの応答全体は常に `structuredContent` で返します。
 
-### 無料枠
+### 利用制限
 
 公開APIの制限は **IPアドレスごとに5分間で60ポイント**（固定ウィンドウ）です。これとは別に、CDNでIPごとに5分間100リクエストの制限があります。レポートの作成はIPごとに5分間で20件までです。同じネットワークから certadomain.com をブラウザで使った分も、同じ枠から引かれます。上限に達すると待ち時間を伝えます。自動での再試行はしません。
 
@@ -72,14 +72,13 @@ claude mcp add certadomain -- npx -y @certadomain/mcp
 
 | 変数 | 内容 |
 | --- | --- |
-| `CERTADOMAIN_API_KEY` | 有料プランのAPIキー。**有料プランは準備中です**（[料金](https://certadomain.com/pricing.html)）。無料枠では不要です |
 | `CERTADOMAIN_LANG` | 共有リンクの言語。`en`（既定）または `ja` |
 | `CERTADOMAIN_BASE_URL` | APIのベースURL（既定 `https://certadomain.com/api/v1`）。検証用。`https://` のみ |
 
-Claude Code でキーを設定する例:
+Claude Code で共有リンクを日本語にする例:
 
 ```bash
-claude mcp add certadomain -e CERTADOMAIN_API_KEY=your-key -e CERTADOMAIN_LANG=ja -- npx -y @certadomain/mcp
+claude mcp add certadomain -e CERTADOMAIN_LANG=ja -- npx -y @certadomain/mcp
 ```
 
 ## 利用上の注意
